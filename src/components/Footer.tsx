@@ -5,7 +5,7 @@ const Footer = () => {
     <footer
       className="bg-dg-bg px-4 md:px-10 lg:px-[60px] pt-8 md:pt-[60px] pb-5 md:pb-8"
       style={{
-        borderTop: "1px solid hsl(170 100% 45% / 0.12)",
+        borderTop: "1px solid hsl(var(--teal) / 0.12)",
       }}
     >
       <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr_1fr] gap-6 md:gap-[60px] mb-6 md:mb-12">
@@ -22,7 +22,7 @@ const Footer = () => {
           <h5 className="font-syne font-head text-[0.7rem] md:text-[0.8rem] font-bold tracking-[0.1em] uppercase text-dg-grey mb-3 md:mb-4">Solutions</h5>
           <ul className="list-none flex flex-col gap-2">
             {["Online Booking", "Document Processing", "Social Media Content", "Custom Builds"].map((l) => (
-              <li key={l} className="text-[0.75rem] md:text-[0.875rem]" style={{ color: "rgba(240,244,255,0.6)" }}>{l}</li>
+              <li key={l} className="text-[0.75rem] md:text-[0.875rem]" style={{ color: "hsl(var(--white) / 0.6)" }}>{l}</li>
             ))}
           </ul>
         </div>
@@ -34,7 +34,7 @@ const Footer = () => {
               { name: "About", url: "/about" },
               { name: "Case Studies", url: "/case-study" },
             ].map((l) => (
-              <li key={l.name}><a href={l.url} {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="text-[0.75rem] md:text-[0.875rem] no-underline transition-colors hover:text-dg-teal" style={{ color: "rgba(240,244,255,0.6)" }}>{l.name}</a></li>
+              <li key={l.name}><a href={l.url} {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="text-[0.75rem] md:text-[0.875rem] no-underline transition-colors hover:text-dg-teal" style={{ color: "hsl(var(--white) / 0.6)" }}>{l.name}</a></li>
             ))}
           </ul>
         </div>
@@ -42,8 +42,9 @@ const Footer = () => {
         <div>
           <h5 className="font-syne font-head text-[0.7rem] md:text-[0.8rem] font-bold tracking-[0.1em] uppercase text-dg-grey mb-3 md:mb-4">Contact</h5>
           <ul className="list-none flex flex-col gap-2">
-            <li><a href="mailto:info@digitalgems.co.za" className="text-[0.75rem] md:text-[0.875rem] no-underline transition-colors hover:text-dg-teal break-words" style={{ color: "rgba(240,244,255,0.6)" }}>info@digitalgems.co.za</a></li>
-            <li><a href="/privacy-policy" className="text-[0.75rem] md:text-[0.875rem] no-underline transition-colors hover:text-dg-teal" style={{ color: "rgba(240,244,255,0.6)" }}>Privacy Policy</a></li>
+            <li className="text-[0.75rem] md:text-[0.875rem]" style={{ color: "hsl(var(--white) / 0.6)" }}>Westville, South Africa</li>
+            <li><a href="mailto:info@digitalgems.co.za" className="text-[0.75rem] md:text-[0.875rem] no-underline transition-colors hover:text-dg-teal break-words" style={{ color: "hsl(var(--white) / 0.6)" }}>info@digitalgems.co.za</a></li>
+            <li><a href="/privacy-policy" className="text-[0.75rem] md:text-[0.875rem] no-underline transition-colors hover:text-dg-teal" style={{ color: "hsl(var(--white) / 0.6)" }}>Privacy Policy</a></li>
           </ul>
         </div>
 
@@ -57,7 +58,7 @@ const Footer = () => {
               { name: "TikTok", url: "https://www.tiktok.com/@digitalgems57" },
               { name: "X", url: "https://x.com/DigitalGemsza" },
             ].map((l) => (
-              <li key={l.name}><a href={l.url} target="_blank" rel="noopener noreferrer" className="text-[0.75rem] md:text-[0.875rem] no-underline transition-colors hover:text-dg-teal" style={{ color: "rgba(240,244,255,0.6)" }}>{l.name}</a></li>
+              <li key={l.name}><a href={l.url} target="_blank" rel="noopener noreferrer" className="text-[0.75rem] md:text-[0.875rem] no-underline transition-colors hover:text-dg-teal" style={{ color: "hsl(var(--white) / 0.6)" }}>{l.name}</a></li>
             ))}
           </ul>
         </div>
@@ -65,7 +66,7 @@ const Footer = () => {
 
       <div
         className="flex flex-col sm:flex-row justify-between items-center gap-2 pt-5 md:pt-7"
-        style={{ borderTop: "1px solid hsl(170 100% 45% / 0.12)" }}
+        style={{ borderTop: "1px solid hsl(var(--teal) / 0.12)" }}
       >
         <p className="text-[0.65rem] md:text-[0.8rem] text-dg-grey">© 2026 Digital Gems. All rights reserved.</p>
         <p className="text-[0.65rem] md:text-[0.8rem] text-dg-grey">Built for businesses that run on relationships.</p>

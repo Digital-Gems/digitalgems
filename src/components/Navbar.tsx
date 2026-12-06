@@ -1,6 +1,16 @@
 import { useState } from "react";
 import LOGO_SRC from "@/assets/logo";
 
+const MAILTO = `mailto:info@digitalgems.co.za?subject=${encodeURIComponent("Enquiry from digitalgems.co.za")}`;
+
+const links = [
+  { label: "Solutions", href: "/#services" },
+  { label: "Examples", href: "/#examples" },
+  { label: "How It Works", href: "/#how" },
+  { label: "Industries", href: "/#industries" },
+  { label: "About", href: "/about" },
+];
+
 const Navbar = () => {
   const [open, setOpen] = useState(false);
 
@@ -8,9 +18,9 @@ const Navbar = () => {
     <nav
       className="fixed top-0 left-0 right-0 z-[100] flex items-center justify-between px-5 md:px-10 lg:px-[60px] py-4 md:py-5"
       style={{
-        background: "rgba(5,13,26,0.85)",
+        background: "hsl(var(--bg) / 0.85)",
         backdropFilter: "blur(20px)",
-        borderBottom: "1px solid hsl(170 100% 45% / 0.12)",
+        borderBottom: "1px solid hsl(var(--teal) / 0.12)",
       }}
     >
       <a href="/">
@@ -23,21 +33,26 @@ const Navbar = () => {
       </a>
 
       {/* Desktop nav */}
-      <ul className="hidden lg:flex items-center gap-9 list-none">
+      <ul className="hidden lg:flex items-center gap-6 xl:gap-9 list-none">
+        {links.map((l) => (
+          <li key={l.label}>
+            <a href={l.href} className="text-dg-grey no-underline text-[0.8rem] xl:text-[0.9rem] font-medium tracking-[0.04em] uppercase transition-colors hover:text-dg-white">{l.label}</a>
+          </li>
+        ))}
         <li>
-          <a href="/#services" className="text-dg-grey no-underline text-[0.9rem] font-medium tracking-[0.04em] uppercase transition-colors hover:text-dg-white">Solutions</a>
-        </li>
-        <li>
-          <a href="/#examples" className="text-dg-grey no-underline text-[0.9rem] font-medium tracking-[0.04em] uppercase transition-colors hover:text-dg-white">Examples</a>
-        </li>
-        <li>
-          <a href="/#how" className="text-dg-grey no-underline text-[0.9rem] font-medium tracking-[0.04em] uppercase transition-colors hover:text-dg-white">How It Works</a>
-        </li>
-        <li>
-          <a href="/#industries" className="text-dg-grey no-underline text-[0.9rem] font-medium tracking-[0.04em] uppercase transition-colors hover:text-dg-white">Industries</a>
-        </li>
-        <li>
-          <a href="/#contact" className="text-dg-teal no-underline text-[0.9rem] font-medium tracking-[0.04em] uppercase transition-colors hover:text-dg-white">Contact</a>
+          <a
+            href={MAILTO}
+            className="inline-flex items-center rounded-lg no-underline text-[0.8rem] xl:text-[0.85rem] transition-all"
+            style={{
+              fontFamily: "'Syne', sans-serif",
+              fontWeight: 700,
+              background: "hsl(170 100% 45%)",
+              color: "hsl(213 56% 6%)",
+              padding: "9px 18px",
+            }}
+          >
+            Email Me
+          </a>
         </li>
       </ul>
 
@@ -57,24 +72,35 @@ const Navbar = () => {
         <div
           className="absolute top-full left-0 right-0 flex flex-col gap-4 px-5 py-6 lg:hidden"
           style={{
-            background: "rgba(5,13,26,0.95)",
+            background: "hsl(var(--bg) / 0.95)",
             backdropFilter: "blur(20px)",
-            borderBottom: "1px solid hsl(170 100% 45% / 0.12)",
+            borderBottom: "1px solid hsl(var(--teal) / 0.12)",
           }}
         >
-          {["Solutions|/#services", "Examples|/#examples", "How It Works|/#how", "Industries|/#industries", "Contact|/#contact"].map((item) => {
-            const [label, href] = item.split("|");
-            return (
-              <a
-                key={label}
-                href={href}
-                onClick={() => setOpen(false)}
-                className="text-dg-grey no-underline text-[0.9rem] font-medium tracking-[0.04em] uppercase transition-colors hover:text-dg-white"
-              >
-                {label}
-              </a>
-            );
-          })}
+          {links.map((l) => (
+            <a
+              key={l.label}
+              href={l.href}
+              onClick={() => setOpen(false)}
+              className="text-dg-grey no-underline text-[0.9rem] font-medium tracking-[0.04em] uppercase transition-colors hover:text-dg-white"
+            >
+              {l.label}
+            </a>
+          ))}
+          <a
+            href={MAILTO}
+            onClick={() => setOpen(false)}
+            className="inline-flex items-center justify-center rounded-lg no-underline text-[0.85rem]"
+            style={{
+              fontFamily: "'Syne', sans-serif",
+              fontWeight: 700,
+              background: "hsl(170 100% 45%)",
+              color: "hsl(213 56% 6%)",
+              padding: "11px 22px",
+            }}
+          >
+            Email Me
+          </a>
         </div>
       )}
     </nav>

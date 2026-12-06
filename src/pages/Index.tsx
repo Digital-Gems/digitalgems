@@ -4,6 +4,7 @@ import Hero from "@/components/Hero";
 import StatsBar from "@/components/StatsBar";
 import ProblemSolution from "@/components/ProblemSolution";
 import Services from "@/components/Services";
+import CaseStudyCard from "@/components/CaseStudyCard";
 import ExampleBuilds from "@/components/ExampleBuilds";
 import HowItWorks from "@/components/HowItWorks";
 import Industries from "@/components/Industries";
@@ -24,6 +25,7 @@ const Index = () => {
       <StatsBar />
       <ProblemSolution />
       <Services />
+      <CaseStudyCard />
       <ExampleBuilds />
       <HowItWorks />
       <Industries />

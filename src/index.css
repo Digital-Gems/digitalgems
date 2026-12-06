@@ -16,6 +16,9 @@
     --grey: 215 18% 57%;
     --card-bg: 0 0% 100% / 0.04;
     --border-teal: 170 100% 45% / 0.12;
+    --surface: 0 0% 100% / 0.04;
+    --surface-line: 0 0% 100% / 0.1;
+    --grid-line: 170 100% 45% / 0.04;
 
     --background: var(--bg);
     --foreground: var(--white);
