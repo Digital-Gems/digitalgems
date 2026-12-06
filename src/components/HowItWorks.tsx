@@ -25,8 +25,8 @@ const HowItWorks = () => {
           className="absolute h-px hidden md:block"
           style={{
             top: 30,
-            left: "calc(16.66% + 20px)",
-            right: "calc(16.66% + 20px)",
+            left: 62,
+            right: "calc(33.333% - 62px)",
             background: "linear-gradient(90deg, hsl(var(--teal)), hsl(var(--teal) / 0.2), hsl(var(--teal)))",
           }}
         />
