@@ -1,23 +1,24 @@
+import { Eye, FileSignature, ShieldCheck, Target } from "lucide-react";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 const points = [
   {
-    icon: "🛡️",
+    Icon: ShieldCheck,
     title: "POPIA aware",
     desc: "I build with the Protection of Personal Information Act in mind, and I'll tell you up front what data a tool touches and where it goes.",
   },
   {
-    icon: "🎯",
+    Icon: Target,
     title: "Only what's needed",
     desc: "Each tool only works with the information it needs to do its job, nothing more.",
   },
   {
-    icon: "🔍",
+    Icon: Eye,
     title: "Clear about third parties",
     desc: "Some tools use AI providers such as Anthropic or Google. I'll tell you which ones are involved in your project.",
   },
   {
-    icon: "📝",
+    Icon: FileSignature,
     title: "Agreed in writing",
     desc: "How your data is handled is agreed before the project starts, so there are no surprises later.",
   },
@@ -36,18 +37,23 @@ const DataSection = () => {
       </p>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-5 mt-8 md:mt-[60px]">
-        {points.map((p) => (
+        {points.map(({ Icon, title, desc }) => (
           <div
-            key={p.title}
+            key={title}
             className="rounded-xl p-5 md:p-6"
             style={{
-              background: "rgba(255,255,255,0.04)",
-              border: "1px solid hsl(170 100% 45% / 0.12)",
+              background: "hsl(var(--surface))",
+              border: "1px solid hsl(var(--teal) / 0.12)",
             }}
           >
-            <span className="text-[1.4rem] md:text-[1.8rem] block mb-3">{p.icon}</span>
-            <h3 className="font-syne font-head font-bold text-dg-white text-[0.9rem] md:text-[1rem] mb-2">{p.title}</h3>
-            <p className="text-[0.78rem] md:text-[0.875rem] text-dg-grey leading-[1.65]">{p.desc}</p>
+            <span
+              className="mb-3 md:mb-4 flex items-center justify-center rounded-[10px] w-9 h-9 md:w-11 md:h-11 text-dg-teal"
+              style={{ background: "hsl(var(--teal) / 0.1)", border: "1px solid hsl(var(--teal) / 0.25)" }}
+            >
+              <Icon className="w-[18px] h-[18px] md:w-[22px] md:h-[22px]" strokeWidth={1.75} aria-hidden="true" />
+            </span>
+            <h3 className="font-syne font-head font-bold text-dg-white text-[0.9rem] md:text-[1rem] mb-2">{title}</h3>
+            <p className="text-[0.78rem] md:text-[0.875rem] text-dg-grey leading-[1.65]">{desc}</p>
           </div>
         ))}
       </div>

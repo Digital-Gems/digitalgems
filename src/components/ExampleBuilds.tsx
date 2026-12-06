@@ -15,9 +15,27 @@ const examples = [
 ];
 
 const cardStyle = {
-  background: "rgba(255,255,255,0.04)",
-  border: "1px solid hsl(170 100% 45% / 0.12)",
+  background: "hsl(var(--surface))",
+  border: "1px solid hsl(var(--teal) / 0.12)",
 };
+
+const Frame = ({ children, glow = false }: { children: React.ReactNode; glow?: boolean }) => (
+  <div
+    className="rounded-xl p-1.5 md:p-2"
+    style={{
+      background: "hsl(var(--bg3))",
+      border: "1px solid hsl(var(--teal) / 0.3)",
+      boxShadow: glow ? "0 0 40px hsl(var(--teal) / 0.12)" : undefined,
+    }}
+  >
+    <div className="flex gap-1 mb-1.5 md:mb-2 px-1" aria-hidden="true">
+      <span className="w-1.5 h-1.5 rounded-full" style={{ background: "hsl(var(--teal) / 0.55)" }} />
+      <span className="w-1.5 h-1.5 rounded-full" style={{ background: "hsl(var(--teal) / 0.35)" }} />
+      <span className="w-1.5 h-1.5 rounded-full" style={{ background: "hsl(var(--teal) / 0.2)" }} />
+    </div>
+    {children}
+  </div>
+);
 
 const ExampleBuilds = () => {
   const ref = useScrollReveal();
@@ -34,17 +52,18 @@ const ExampleBuilds = () => {
       {/* Featured: Broker Flow */}
       <div
         className="rounded-[14px] p-4 md:p-6 mt-8 md:mt-[60px] grid grid-cols-1 lg:grid-cols-[5fr_7fr] gap-5 md:gap-8 items-center"
-        style={{ ...cardStyle, border: "1px solid hsl(170 100% 45% / 0.35)" }}
+        style={{ ...cardStyle, border: "1px solid hsl(var(--teal) / 0.35)", boxShadow: "0 0 50px hsl(var(--teal) / 0.08)" }}
       >
-        <img
-          src="/example-broker-flow.webp"
-          alt="Broker Flow quote comparison screen with two upload boxes"
-          width={1400}
-          height={687}
-          loading="lazy"
-          className="w-full h-auto rounded-lg"
-          style={{ border: "1px solid rgba(255,255,255,0.1)" }}
-        />
+        <Frame glow>
+          <img
+            src="/example-broker-flow.webp"
+            alt="Broker Flow quote comparison screen with two upload boxes"
+            width={1400}
+            height={687}
+            loading="lazy"
+            className="w-full h-auto rounded-md block"
+          />
+        </Frame>
         <div>
           <h3 className="text-[1.1rem] md:text-[1.4rem] text-dg-white mb-4 md:mb-5" style={{ fontFamily: "'Syne', sans-serif", fontWeight: 700, lineHeight: "1.4" }}>
             Broker Flow
@@ -66,15 +85,18 @@ const ExampleBuilds = () => {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4 md:gap-6 mt-4 md:mt-6">
         {examples.map((e) => (
           <div key={e.title} className={`rounded-[14px] p-4 md:p-5 ${e.span}`} style={cardStyle}>
-            <img
-              src={e.img}
-              alt={e.alt}
-              width={1400}
-              height={e.h}
-              loading="lazy"
-              className="w-full h-auto rounded-lg mb-4"
-              style={{ border: "1px solid rgba(255,255,255,0.1)" }}
-            />
+            <div className="mb-4">
+              <Frame>
+                <img
+                  src={e.img}
+                  alt={e.alt}
+                  width={1400}
+                  height={e.h}
+                  loading="lazy"
+                  className="w-full h-auto rounded-md block"
+                />
+              </Frame>
+            </div>
             <div className="text-[0.85rem] md:text-[1rem] mb-1.5 text-dg-white" style={{ fontFamily: "'Syne', sans-serif", fontWeight: 700, lineHeight: "1.4" }}>
               {e.title}
             </div>

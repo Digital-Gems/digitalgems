@@ -1,10 +1,11 @@
+import { Scissors, ShieldCheck, Stethoscope, UtensilsCrossed } from "lucide-react";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 const industries = [
-  { emoji: "🛡️", title: "Insurance and financial services", desc: "Turn policy PDFs into client-ready comparisons." },
-  { emoji: "🩺", title: "Medical and dental practices", desc: "Let patients book online instead of by phone." },
-  { emoji: "💇", title: "Salons and beauty", desc: "Online booking by service, specialist and time." },
-  { emoji: "🍽️", title: "Restaurants and hospitality", desc: "A simple table-booking page for your guests." },
+  { Icon: ShieldCheck, title: "Insurance and financial services", desc: "Turn policy PDFs into client-ready comparisons." },
+  { Icon: Stethoscope, title: "Medical and dental practices", desc: "Let patients book online instead of by phone." },
+  { Icon: Scissors, title: "Salons and beauty", desc: "Online booking by service, specialist and time." },
+  { Icon: UtensilsCrossed, title: "Restaurants and hospitality", desc: "A simple table-booking page for your guests." },
 ];
 
 const Industries = () => {
@@ -17,25 +18,30 @@ const Industries = () => {
       </h2>
 
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5 md:gap-4 mt-8 md:mt-[60px]">
-        {industries.map((ind) => (
+        {industries.map(({ Icon, title, desc }) => (
           <div
-            key={ind.title}
+            key={title}
             className="rounded-xl text-center cursor-default transition-all p-3.5 md:p-7"
             style={{
-              border: "1px solid hsl(170 100% 45% / 0.12)",
+              border: "1px solid hsl(var(--teal) / 0.12)",
             }}
             onMouseEnter={(e) => {
-              e.currentTarget.style.borderColor = "rgba(0,229,200,0.35)";
-              e.currentTarget.style.background = "rgba(0,229,200,0.04)";
+              e.currentTarget.style.borderColor = "hsl(var(--teal) / 0.35)";
+              e.currentTarget.style.background = "hsl(var(--teal) / 0.04)";
             }}
             onMouseLeave={(e) => {
-              e.currentTarget.style.borderColor = "hsl(170 100% 45% / 0.12)";
+              e.currentTarget.style.borderColor = "hsl(var(--teal) / 0.12)";
               e.currentTarget.style.background = "transparent";
             }}
           >
-            <span className="text-[1.1rem] md:text-[1.6rem] block mb-1.5 md:mb-3">{ind.emoji}</span>
-            <div className="text-[0.82rem] md:text-[1rem] mb-1.5 tracking-normal text-dg-white" style={{ fontFamily: "'Syne', sans-serif", fontWeight: 700, lineHeight: "1.4" }}>{ind.title}</div>
-            <p className="text-[0.75rem] md:text-[0.85rem] text-dg-grey leading-[1.55]">{ind.desc}</p>
+            <span
+              className="mx-auto mb-2 md:mb-4 flex items-center justify-center rounded-[10px] w-9 h-9 md:w-11 md:h-11 text-dg-teal"
+              style={{ background: "hsl(var(--teal) / 0.1)", border: "1px solid hsl(var(--teal) / 0.25)" }}
+            >
+              <Icon className="w-[18px] h-[18px] md:w-[22px] md:h-[22px]" strokeWidth={1.75} aria-hidden="true" />
+            </span>
+            <div className="text-[0.82rem] md:text-[1rem] mb-1.5 tracking-normal text-dg-white" style={{ fontFamily: "'Syne', sans-serif", fontWeight: 700, lineHeight: "1.4" }}>{title}</div>
+            <p className="text-[0.75rem] md:text-[0.85rem] text-dg-grey leading-[1.55]">{desc}</p>
           </div>
         ))}
       </div>
