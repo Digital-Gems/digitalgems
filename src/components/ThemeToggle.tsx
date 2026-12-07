@@ -39,7 +39,7 @@ const ThemeToggle = ({ showLabels = true, className = "" }: ThemeToggleProps) =>
             className="flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-[0.72rem] font-semibold uppercase tracking-[0.04em] transition-colors cursor-pointer"
             style={
               isActive
-                ? { background: "hsl(170 100% 45%)", color: "hsl(213 56% 6%)" }
+                ? { background: "hsl(var(--btn))", color: "hsl(213 56% 6%)" }
                 : { color: "hsl(var(--grey))", background: "transparent" }
             }
           >

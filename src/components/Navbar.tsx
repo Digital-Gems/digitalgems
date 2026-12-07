@@ -19,9 +19,9 @@ const Navbar = () => {
     <nav
       className="fixed top-0 left-0 right-0 z-[100] flex items-center justify-between px-5 md:px-10 lg:px-[60px] py-4 md:py-5"
       style={{
-        background: "hsl(var(--bg) / 0.85)",
+        background: "hsl(var(--nav) / 0.92)",
         backdropFilter: "blur(20px)",
-        borderBottom: "1px solid hsl(var(--teal) / 0.12)",
+        borderBottom: "1px solid hsl(var(--border-teal))",
       }}
     >
       <a href="/">
@@ -42,7 +42,7 @@ const Navbar = () => {
             style={{
               fontFamily: "'Syne', sans-serif",
               fontWeight: 700,
-              background: "hsl(170 100% 45%)",
+              background: "hsl(var(--btn))",
               color: "hsl(213 56% 6%)",
               padding: "9px 18px",
             }}
@@ -77,9 +77,9 @@ const Navbar = () => {
         <div
           className="absolute top-full left-0 right-0 flex flex-col gap-4 px-5 py-6 lg:hidden"
           style={{
-            background: "hsl(var(--bg) / 0.95)",
+            background: "hsl(var(--nav) / 0.98)",
             backdropFilter: "blur(20px)",
-            borderBottom: "1px solid hsl(var(--teal) / 0.12)",
+            borderBottom: "1px solid hsl(var(--border-teal))",
           }}
         >
           {links.map((l) => (
@@ -100,7 +100,7 @@ const Navbar = () => {
             style={{
               fontFamily: "'Syne', sans-serif",
               fontWeight: 700,
-              background: "hsl(170 100% 45%)",
+              background: "hsl(var(--btn))",
               color: "hsl(213 56% 6%)",
               padding: "11px 22px",
             }}

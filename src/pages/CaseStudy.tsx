@@ -102,7 +102,7 @@ const CaseStudy = () => {
             <div
               key={s.num}
               className="rounded-xl p-4 md:p-5"
-              style={{ background: "hsl(var(--surface))", border: "1px solid hsl(var(--teal) / 0.12)" }}
+              style={{ background: "hsl(var(--surface))", border: "1px solid hsl(var(--border-teal))" }}
             >
               <div className="font-head font-extrabold text-dg-teal text-[1.1rem] md:text-[1.4rem]">{s.num}</div>
               <div className="text-dg-grey text-[0.72rem] md:text-[0.85rem] mt-1 leading-[1.5]">{s.label}</div>

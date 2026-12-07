@@ -19,6 +19,13 @@
     --surface: 0 0% 100% / 0.04;
     --surface-line: 0 0% 100% / 0.1;
     --grid-line: 170 100% 45% / 0.04;
+    --btn: 170 100% 45%;
+    --teal-ink: 170 100% 45%;
+    --strip: 214 56% 9%;
+    --nav: 213 56% 6%;
+    --problem-tint: 0 100% 66% / 0.06;
+    --problem-line: 0 100% 66% / 0.12;
+    --band: 0.18;
     color-scheme: dark;
 
     --background: var(--bg);
@@ -114,27 +121,82 @@ body::before {
 @layer base {
   .light {
     color-scheme: light;
-    --bg: 168 40% 97%;
-    --bg2: 168 36% 93%;
-    --bg3: 168 28% 88%;
-    --teal: 171 85% 29%;
-    --teal-dim: 171 85% 23%;
+    --bg: 210 40% 98%;
+    --bg2: 0 0% 100%;
+    --bg3: 210 40% 96%;
+    --teal: 173 100% 40%;
+    --teal-dim: 173 90% 30%;
+    --teal-ink: 173 87% 30%;
     --gold: 38 90% 38%;
-    --white: 213 50% 11%;
-    --grey: 213 16% 34%;
-    --surface: 0 0% 100% / 0.9;
-    --surface-line: 213 40% 20% / 0.12;
-    --grid-line: 171 85% 29% / 0.08;
-    --border-teal: 171 85% 29% / 0.22;
+    --white: 207 55% 9%;
+    --grey: 215 19% 35%;
+    --surface: 0 0% 100%;
+    --surface-line: 214 32% 91%;
+    --grid-line: 0 0% 100% / 0;
+    --border-teal: 214 32% 91%;
+    --btn: 173 100% 40%;
+    --strip: 210 40% 96%;
+    --nav: 0 0% 100%;
+    --problem-tint: 0 0% 100% / 0;
+    --problem-line: 214 32% 91%;
+    --band: 0.35;
     --destructive-foreground: 0 0% 100%;
   }
-  .light body::before { opacity: 0.08; }
+  .light body::before { opacity: 0; }
+
+  /* Footer stays deep navy in both themes */
+  .light .footer-dark {
+    color-scheme: dark;
+    --bg: 213 56% 6%;
+    --bg2: 214 56% 9%;
+    --bg3: 213 56% 13%;
+    --teal: 170 100% 45%;
+    --teal-ink: 170 100% 45%;
+    --white: 225 100% 97%;
+    --grey: 215 18% 57%;
+    --surface: 0 0% 100% / 0.04;
+    --surface-line: 0 0% 100% / 0.1;
+    --border-teal: 170 100% 45% / 0.12;
+  }
+}
+
+/* Small teal text uses a deeper teal on light backgrounds */
+.light .text-dg-teal { color: hsl(var(--teal-ink)); }
+
+/* Soft card shadow, light theme only */
+.light .dg-card { box-shadow: 0 1px 2px hsl(207 55% 9% / 0.04), 0 4px 12px hsl(207 55% 9% / 0.04); }
+
+/* Section backgrounds that differ per theme */
+.how-section { background: hsl(var(--bg2)); }
+.light .how-section { background: hsl(var(--bg)); }
+.light .ind-section { background: hsl(var(--bg2)); }
+
+/* How It Works step circles */
+.step-circle {
+  background: hsl(var(--bg));
+  border: 2px solid hsl(var(--teal));
+  box-shadow: 0 0 24px hsl(var(--teal) / 0.2);
+}
+.step-num { background: hsl(var(--btn)); color: hsl(213 56% 6%); }
+/* Light theme: filled numbered circles */
+.light .step-circle { background: hsl(var(--teal)); box-shadow: 0 6px 16px hsl(var(--teal) / 0.25); }
+.light .step-icon { display: none; }
+.light .step-num {
+  position: static;
+  width: auto;
+  height: auto;
+  font-size: 1.15rem;
+  background: transparent;
+  color: hsl(207 55% 9%);
 }
 
 /* Logo swap between themes */
 .logo-light { display: none; }
 .light .logo-light { display: inline-block; }
 .light .logo-dark { display: none; }
+.light .footer-dark .logo-light { display: none; }
+.light .footer-dark .logo-dark { display: inline-block; }
+.light .footer-dark .text-dg-teal { color: hsl(var(--teal)); }
 
 /* Scroll reveal animations */
 .reveal {

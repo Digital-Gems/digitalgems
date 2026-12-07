@@ -121,7 +121,7 @@ const About = () => {
               fontFamily: "'Syne', sans-serif",
               fontWeight: 700,
               lineHeight: "1.5",
-              background: "hsl(170 100% 45%)",
+              background: "hsl(var(--btn))",
               color: "hsl(213 56% 6%)",
               padding: "11px 22px",
               boxShadow: "0 0 30px hsl(var(--teal) / 0.2)",

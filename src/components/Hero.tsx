@@ -80,7 +80,7 @@ const Hero = () => {
             }}
           >
             Less admin.<br />
-            <em className="not-italic text-dg-teal">More business.</em>
+            <em className="not-italic" style={{ color: "hsl(var(--teal))" }}>More business.</em>
           </h1>
 
           <p
@@ -101,7 +101,7 @@ const Hero = () => {
                 fontFamily: "'Syne', sans-serif",
                 fontWeight: 700,
                 lineHeight: "1.5",
-                background: "hsl(170 100% 45%)",
+                background: "hsl(var(--btn))",
                 color: "hsl(213 56% 6%)",
                 padding: "11px 22px",
                 boxShadow: "0 0 30px hsl(var(--teal) / 0.2)",

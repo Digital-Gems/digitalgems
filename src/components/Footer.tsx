@@ -3,9 +3,9 @@ import Logo from "@/components/Logo";
 const Footer = () => {
   return (
     <footer
-      className="bg-dg-bg px-4 md:px-10 lg:px-[60px] pt-8 md:pt-[60px] pb-5 md:pb-8"
+      className="footer-dark bg-dg-bg px-4 md:px-10 lg:px-[60px] pt-8 md:pt-[60px] pb-5 md:pb-8"
       style={{
-        borderTop: "1px solid hsl(var(--teal) / 0.12)",
+        borderTop: "1px solid hsl(var(--border-teal))",
       }}
     >
       <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr_1fr] gap-6 md:gap-[60px] mb-6 md:mb-12">
@@ -66,7 +66,7 @@ const Footer = () => {
 
       <div
         className="flex flex-col sm:flex-row justify-between items-center gap-2 pt-5 md:pt-7"
-        style={{ borderTop: "1px solid hsl(var(--teal) / 0.12)" }}
+        style={{ borderTop: "1px solid hsl(var(--border-teal))" }}
       >
         <p className="text-[0.65rem] md:text-[0.8rem] text-dg-grey">© 2026 Digital Gems. All rights reserved.</p>
         <p className="text-[0.65rem] md:text-[0.8rem] text-dg-grey">Built for businesses that run on relationships.</p>

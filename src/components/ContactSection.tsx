@@ -11,7 +11,7 @@ const ContactSection = () => {
       id="contact"
       className="relative overflow-hidden px-4 md:px-10 lg:px-[60px] py-12 md:py-[90px]"
       style={{
-        background: "linear-gradient(100deg, hsl(var(--teal) / 0.18), hsl(var(--bg2)) 70%)",
+        background: "linear-gradient(100deg, hsl(var(--teal) / var(--band)), hsl(var(--bg2)) 70%)",
         borderTop: "1px solid hsl(var(--teal) / 0.2)",
         borderBottom: "1px solid hsl(var(--teal) / 0.2)",
       }}
@@ -41,7 +41,7 @@ const ContactSection = () => {
               fontFamily: "'Syne', sans-serif",
               fontWeight: 700,
               lineHeight: "1.5",
-              background: "hsl(170 100% 45%)",
+              background: "hsl(var(--btn))",
               color: "hsl(213 56% 6%)",
               padding: "11px 22px",
               boxShadow: "0 0 30px hsl(var(--teal) / 0.2)",

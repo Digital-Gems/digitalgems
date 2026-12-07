@@ -10,7 +10,7 @@ const steps = [
 const HowItWorks = () => {
   const ref = useScrollReveal();
   return (
-    <section ref={ref} id="how" className="bg-dg-bg2 px-4 md:px-10 lg:px-[60px] py-12 md:py-[100px]">
+    <section ref={ref} id="how" className="how-section px-4 md:px-10 lg:px-[60px] py-12 md:py-[100px]">
       <div className="text-[0.62rem] md:text-[0.72rem] font-bold tracking-[0.12em] uppercase text-dg-teal mb-3">The Process</div>
       <h2 className="font-syne font-head font-extrabold mb-3 md:mb-4 text-dg-white" style={{ fontSize: "clamp(1.15rem, 2.8vw, 2.4rem)" }}>
         From first chat to live automation{' '}<br className="hidden md:block" />in three simple steps
@@ -33,17 +33,11 @@ const HowItWorks = () => {
         {steps.map(({ num, Icon, title, desc, duration }) => (
           <div key={num} className="relative px-0 md:px-8">
             <div
-              className="relative w-[48px] h-[48px] md:w-[60px] md:h-[60px] rounded-full flex items-center justify-center text-dg-teal mb-4 md:mb-7"
-              style={{
-                background: "hsl(var(--bg))",
-                border: "2px solid hsl(var(--teal))",
-                boxShadow: "0 0 24px hsl(var(--teal) / 0.2)",
-              }}
+              className="step-circle relative w-[48px] h-[48px] md:w-[60px] md:h-[60px] rounded-full flex items-center justify-center text-dg-teal mb-4 md:mb-7"
             >
-              <Icon className="w-5 h-5 md:w-6 md:h-6" strokeWidth={1.75} aria-hidden="true" />
+              <Icon className="step-icon w-5 h-5 md:w-6 md:h-6" strokeWidth={1.75} aria-hidden="true" />
               <span
-                className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full flex items-center justify-center font-head text-[0.68rem] font-extrabold"
-                style={{ background: "hsl(170 100% 45%)", color: "hsl(213 56% 6%)" }}
+                className="step-num absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full flex items-center justify-center font-head text-[0.68rem] font-extrabold"
               >
                 {num}
               </span>

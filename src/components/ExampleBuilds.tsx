@@ -16,7 +16,7 @@ const examples = [
 
 const cardStyle = {
   background: "hsl(var(--surface))",
-  border: "1px solid hsl(var(--teal) / 0.12)",
+  border: "1px solid hsl(var(--border-teal))",
 };
 
 const Frame = ({ children, glow = false }: { children: React.ReactNode; glow?: boolean }) => (
@@ -25,7 +25,7 @@ const Frame = ({ children, glow = false }: { children: React.ReactNode; glow?: b
     style={{
       background: "hsl(var(--bg3))",
       border: "1px solid hsl(var(--teal) / 0.3)",
-      boxShadow: glow ? "0 0 40px hsl(var(--teal) / 0.12)" : undefined,
+      boxShadow: glow ? "0 0 40px hsl(var(--border-teal))" : undefined,
     }}
   >
     <div className="flex gap-1 mb-1.5 md:mb-2 px-1" aria-hidden="true">
@@ -51,7 +51,7 @@ const ExampleBuilds = () => {
 
       {/* Featured: Broker Flow */}
       <div
-        className="rounded-[14px] p-4 md:p-6 mt-8 md:mt-[60px] grid grid-cols-1 lg:grid-cols-[5fr_7fr] gap-5 md:gap-8 items-center"
+        className="dg-card rounded-[14px] p-4 md:p-6 mt-8 md:mt-[60px] grid grid-cols-1 lg:grid-cols-[5fr_7fr] gap-5 md:gap-8 items-center"
         style={{ ...cardStyle, border: "1px solid hsl(var(--teal) / 0.35)", boxShadow: "0 0 50px hsl(var(--teal) / 0.08)" }}
       >
         <Frame glow>
@@ -84,7 +84,7 @@ const ExampleBuilds = () => {
       {/* Other examples */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4 md:gap-6 mt-4 md:mt-6">
         {examples.map((e) => (
-          <div key={e.title} className={`rounded-[14px] p-4 md:p-5 ${e.span}`} style={cardStyle}>
+          <div key={e.title} className={`dg-card rounded-[14px] p-4 md:p-5 ${e.span}`} style={cardStyle}>
             <div className="mb-4">
               <Frame>
                 <img

@@ -27,7 +27,7 @@ const points = [
 const DataSection = () => {
   const ref = useScrollReveal();
   return (
-    <section ref={ref} id="data" className="bg-dg-bg2 px-4 md:px-10 lg:px-[60px] py-12 md:py-[100px]">
+    <section ref={ref} id="data" className="px-4 md:px-10 lg:px-[60px] py-12 md:py-[100px]" style={{ background: "hsl(var(--strip))" }}>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-center">
         <div>
           <div className="text-[0.62rem] md:text-[0.72rem] font-bold tracking-[0.12em] uppercase text-dg-teal mb-3">Your Data</div>
@@ -85,10 +85,10 @@ const DataSection = () => {
         {points.map(({ Icon, title, desc }) => (
           <div
             key={title}
-            className="rounded-xl p-5 md:p-6"
+            className="dg-card rounded-xl p-5 md:p-6"
             style={{
               background: "hsl(var(--surface))",
-              border: "1px solid hsl(var(--teal) / 0.12)",
+              border: "1px solid hsl(var(--border-teal))",
             }}
           >
             <span

@@ -11,7 +11,7 @@ const industries = [
 const Industries = () => {
   const ref = useScrollReveal();
   return (
-    <section ref={ref} id="industries" className="px-4 md:px-10 lg:px-[60px] py-12 md:py-[100px]">
+    <section ref={ref} id="industries" className="ind-section px-4 md:px-10 lg:px-[60px] py-12 md:py-[100px]">
       <div className="text-[0.62rem] md:text-[0.72rem] font-bold tracking-[0.12em] uppercase text-dg-teal mb-3">Who I Work With</div>
       <h2 className="font-syne font-head font-extrabold mb-3 md:mb-4 text-dg-white" style={{ fontSize: "clamp(1.15rem, 2.8vw, 2.4rem)" }}>
         Built for businesses that{' '}<br className="hidden md:block" />run on appointments and paperwork
@@ -21,16 +21,16 @@ const Industries = () => {
         {industries.map(({ Icon, title, desc }) => (
           <div
             key={title}
-            className="rounded-xl text-center cursor-default transition-all p-3.5 md:p-7"
+            className="dg-card rounded-xl text-center cursor-default transition-all p-3.5 md:p-7"
             style={{
-              border: "1px solid hsl(var(--teal) / 0.12)",
+              border: "1px solid hsl(var(--border-teal))",
             }}
             onMouseEnter={(e) => {
               e.currentTarget.style.borderColor = "hsl(var(--teal) / 0.35)";
               e.currentTarget.style.background = "hsl(var(--teal) / 0.04)";
             }}
             onMouseLeave={(e) => {
-              e.currentTarget.style.borderColor = "hsl(var(--teal) / 0.12)";
+              e.currentTarget.style.borderColor = "hsl(var(--border-teal))";
               e.currentTarget.style.background = "transparent";
             }}
           >

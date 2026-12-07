@@ -32,10 +32,10 @@ const ProblemSolution = () => {
           {problems.map(({ Icon, title, desc }) => (
             <li
               key={title}
-              className="flex items-start gap-3 md:gap-4 rounded-[10px] p-3.5 md:p-5"
+              className="dg-card flex items-start gap-3 md:gap-4 rounded-[10px] p-3.5 md:p-5"
               style={{
-                background: "linear-gradient(rgba(255,80,80,0.06), rgba(255,80,80,0.06)), hsl(var(--surface))",
-                border: "1px solid rgba(255,80,80,0.12)",
+                background: "linear-gradient(hsl(var(--problem-tint)), hsl(var(--problem-tint))), hsl(var(--surface))",
+                border: "1px solid hsl(var(--problem-line))",
               }}
             >
               <span

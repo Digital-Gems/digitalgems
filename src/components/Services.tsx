@@ -16,7 +16,7 @@ const Services = () => {
         <div>
           <div className="text-[0.62rem] md:text-[0.72rem] font-bold tracking-[0.12em] uppercase text-dg-teal mb-3">What I Build</div>
           <h2 className="font-syne font-head font-extrabold mb-3 md:mb-4 text-dg-white" style={{ fontSize: "clamp(1.4rem, 3vw, 2.6rem)" }}>
-            Practical solutions for <span className="text-dg-teal">real business needs.</span>
+            Practical solutions for <span style={{ color: "hsl(var(--teal))" }}>real business needs.</span>
           </h2>
           <p className="text-dg-grey text-[0.82rem] md:text-[1.05rem] max-w-[420px] leading-[1.7] font-light mb-6 md:mb-8">
             Things I've built and can set up for your business.
@@ -28,7 +28,7 @@ const Services = () => {
               fontFamily: "'Syne', sans-serif",
               fontWeight: 700,
               lineHeight: "1.5",
-              background: "hsl(170 100% 45%)",
+              background: "hsl(var(--btn))",
               color: "hsl(213 56% 6%)",
               padding: "11px 22px",
               boxShadow: "0 0 30px hsl(var(--teal) / 0.2)",
@@ -43,17 +43,17 @@ const Services = () => {
           {services.map(({ Icon, title, desc }) => (
             <div
               key={title}
-              className="flex gap-4 rounded-[14px] p-4 md:p-6 cursor-default transition-all duration-300 hover:-translate-y-1"
+              className="dg-card flex gap-4 rounded-[14px] p-4 md:p-6 cursor-default transition-all duration-300 hover:-translate-y-1"
               style={{
                 background: "hsl(var(--surface))",
-                border: "1px solid hsl(var(--teal) / 0.12)",
+                border: "1px solid hsl(var(--border-teal))",
               }}
               onMouseEnter={(e) => {
                 e.currentTarget.style.borderColor = "hsl(var(--teal) / 0.4)";
                 e.currentTarget.style.background = "hsl(var(--teal) / 0.05)";
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.borderColor = "hsl(var(--teal) / 0.12)";
+                e.currentTarget.style.borderColor = "hsl(var(--border-teal))";
                 e.currentTarget.style.background = "hsl(var(--surface))";
               }}
             >

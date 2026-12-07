@@ -6,14 +6,14 @@ const CaseStudyCard = () => {
   return (
     <section ref={ref} className="px-4 md:px-10 lg:px-[60px] pb-12 md:pb-[100px]">
       <div
-        className="grid grid-cols-1 md:grid-cols-[1fr_1.5fr] rounded-[14px] overflow-hidden"
-        style={{ background: "hsl(var(--bg2))", border: "1px solid hsl(var(--teal) / 0.12)" }}
+        className="dg-card grid grid-cols-1 md:grid-cols-[1fr_1.5fr] rounded-[14px] overflow-hidden"
+        style={{ background: "hsl(var(--bg2))", border: "1px solid hsl(var(--border-teal))" }}
       >
         <div
           className="flex flex-col items-center justify-center text-center gap-2 p-8 md:p-10"
           style={{
             background: "radial-gradient(circle at 30% 40%, hsl(var(--teal) / 0.16), transparent 70%), hsl(var(--bg3))",
-            borderBottom: "1px solid hsl(var(--teal) / 0.12)",
+            borderBottom: "1px solid hsl(var(--border-teal))",
           }}
         >
           <div className="text-[0.7rem] md:text-[0.78rem] text-dg-grey uppercase tracking-[0.08em]">Before</div>

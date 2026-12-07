@@ -12,10 +12,11 @@ const StatsBar = () => {
   return (
     <div
       ref={ref}
-      className="relative z-[1] bg-dg-bg2 px-4 md:px-10 lg:px-[60px] pt-6 md:pt-9 pb-4 md:pb-6"
+      className="relative z-[1] px-4 md:px-10 lg:px-[60px] pt-6 md:pt-9 pb-4 md:pb-6"
       style={{
-        borderTop: "1px solid hsl(var(--teal) / 0.12)",
-        borderBottom: "1px solid hsl(var(--teal) / 0.12)",
+        background: "hsl(var(--strip))",
+        borderTop: "1px solid hsl(var(--border-teal))",
+        borderBottom: "1px solid hsl(var(--border-teal))",
       }}
     >
       <div className="grid grid-cols-1 md:grid-cols-3">
