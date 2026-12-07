@@ -34,13 +34,13 @@ const ProblemSolution = () => {
               key={title}
               className="flex items-start gap-3 md:gap-4 rounded-[10px] p-3.5 md:p-5"
               style={{
-                background: "rgba(255,80,80,0.06)",
+                background: "linear-gradient(rgba(255,80,80,0.06), rgba(255,80,80,0.06)), hsl(var(--surface))",
                 border: "1px solid rgba(255,80,80,0.12)",
               }}
             >
               <span
                 className="shrink-0 flex items-center justify-center rounded-lg w-8 h-8 md:w-10 md:h-10"
-                style={{ background: "rgba(255,80,80,0.1)", border: "1px solid rgba(255,80,80,0.25)", color: "rgb(255,130,130)" }}
+                style={{ background: "rgba(255,80,80,0.1)", border: "1px solid rgba(255,80,80,0.25)", color: "hsl(0 72% 56%)" }}
               >
                 <Icon className="w-4 h-4 md:w-5 md:h-5" strokeWidth={1.75} aria-hidden="true" />
               </span>

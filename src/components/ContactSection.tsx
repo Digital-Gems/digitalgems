@@ -16,7 +16,7 @@ const ContactSection = () => {
         borderBottom: "1px solid hsl(var(--teal) / 0.2)",
       }}
     >
-      <div className="relative z-[1] flex flex-col md:flex-row md:items-center md:justify-between gap-8 md:gap-12">
+      <div className="relative z-[1] grid grid-cols-1 lg:grid-cols-[1.3fr_0.8fr_1fr] gap-8 lg:gap-10 items-center">
         <div className="max-w-[640px]">
           <div className="text-[0.62rem] md:text-[0.72rem] font-bold tracking-[0.12em] uppercase text-dg-teal mb-3">Get Started</div>
           <h2
@@ -33,7 +33,7 @@ const ContactSection = () => {
           </p>
         </div>
 
-        <div className="flex flex-col items-start md:items-center gap-3 shrink-0">
+        <div className="flex flex-col items-start lg:items-center gap-3 lg:text-center">
           <a
             href={`mailto:${EMAIL}?subject=${encodeURIComponent("Enquiry from digitalgems.co.za")}`}
             className="inline-flex items-center justify-center gap-2 text-[0.72rem] md:text-[0.88rem] tracking-normal rounded-lg no-underline transition-all"
@@ -54,6 +54,27 @@ const ContactSection = () => {
             Or write to{" "}
             <a href={`mailto:${EMAIL}`} className="text-dg-teal hover:underline">{EMAIL}</a>
           </p>
+        </div>
+
+        {/* Email graphic */}
+        <div className="flex justify-center lg:justify-end">
+          <div className="w-full max-w-[240px] md:max-w-[360px] lg:[transform:perspective(1100px)_rotateX(6deg)_rotateY(-14deg)_rotateZ(2deg)]">
+            <svg viewBox="0 0 300 250" className="w-full h-auto block" role="img" aria-label="Large email icon">
+              <defs>
+                <radialGradient id="mailGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" style={{ stopColor: "hsl(var(--teal))", stopOpacity: 0.32 }} />
+                  <stop offset="100%" style={{ stopColor: "hsl(var(--teal))", stopOpacity: 0 }} />
+                </radialGradient>
+              </defs>
+              <circle cx="150" cy="125" r="118" fill="url(#mailGlow)" />
+              <circle cx="150" cy="125" r="96" fill="none" strokeWidth="1" style={{ stroke: "hsl(var(--teal) / 0.28)" }} />
+              <circle cx="150" cy="125" r="114" fill="none" strokeWidth="1" strokeDasharray="3 6" style={{ stroke: "hsl(var(--teal) / 0.16)" }} />
+              <rect x="42" y="62" width="216" height="142" rx="16" strokeWidth="4" style={{ fill: "hsl(var(--bg))", stroke: "hsl(var(--teal))" }} />
+              <path d="M48 78 L150 152 L252 78" fill="none" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" style={{ stroke: "hsl(var(--teal))" }} />
+              <circle cx="244" cy="70" r="5" style={{ fill: "hsl(var(--teal) / 0.7)" }} />
+              <circle cx="58" cy="180" r="3.5" style={{ fill: "hsl(var(--teal) / 0.5)" }} />
+            </svg>
+          </div>
         </div>
       </div>
     </section>

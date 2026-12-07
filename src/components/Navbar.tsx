@@ -1,5 +1,6 @@
 import { useState } from "react";
-import LOGO_SRC from "@/assets/logo";
+import Logo from "@/components/Logo";
+import ThemeToggle from "@/components/ThemeToggle";
 
 const MAILTO = `mailto:info@digitalgems.co.za?subject=${encodeURIComponent("Enquiry from digitalgems.co.za")}`;
 
@@ -24,12 +25,7 @@ const Navbar = () => {
       }}
     >
       <a href="/">
-        <img
-          src={LOGO_SRC}
-          alt="Digital Gems"
-          className="h-[60px] md:h-[75px] lg:h-[90px]"
-          style={{ mixBlendMode: "screen", filter: "brightness(1.1)" }}
-        />
+        <Logo className="h-[60px] md:h-[75px] lg:h-[90px]" />
       </a>
 
       {/* Desktop nav */}
@@ -54,7 +50,16 @@ const Navbar = () => {
             Email Me
           </a>
         </li>
+        <li>
+          <div className="hidden xl:block"><ThemeToggle /></div>
+          <div className="xl:hidden"><ThemeToggle showLabels={false} /></div>
+        </li>
       </ul>
+
+      {/* Mobile theme toggle */}
+      <div className="lg:hidden flex items-center gap-2 ml-auto mr-2">
+        <ThemeToggle showLabels={false} />
+      </div>
 
       {/* Mobile hamburger */}
       <button
@@ -87,6 +92,7 @@ const Navbar = () => {
               {l.label}
             </a>
           ))}
+          <div className="pt-2"><ThemeToggle /></div>
           <a
             href={MAILTO}
             onClick={() => setOpen(false)}

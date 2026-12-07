@@ -43,7 +43,7 @@ const About = () => {
           className="absolute inset-0"
           style={{
             backgroundImage:
-              "linear-gradient(rgba(0,229,200,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(0,229,200,0.04) 1px, transparent 1px)",
+              "linear-gradient(hsl(var(--grid-line)) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--grid-line)) 1px, transparent 1px)",
             backgroundSize: "60px 60px",
             maskImage: "radial-gradient(ellipse 80% 60% at 50% 40%, black 20%, transparent 70%)",
           }}
@@ -89,9 +89,9 @@ const About = () => {
                 key={p.title}
                 className="rounded-xl p-5 md:p-6"
                 style={{
-                  background: "rgba(255,255,255,0.04)",
-                  border: "1px solid rgba(255,255,255,0.1)",
-                  borderTop: "3px solid hsl(170 100% 45% / 0.6)",
+                  background: "hsl(var(--surface))",
+                  border: "1px solid hsl(var(--surface-line))",
+                  borderTop: "3px solid hsl(var(--teal) / 0.6)",
                 }}
               >
                 <h3 className="font-head font-bold text-dg-white text-[1.05rem] mb-2">{p.title}</h3>
@@ -124,7 +124,7 @@ const About = () => {
               background: "hsl(170 100% 45%)",
               color: "hsl(213 56% 6%)",
               padding: "11px 22px",
-              boxShadow: "0 0 30px rgba(0,229,200,0.2)",
+              boxShadow: "0 0 30px hsl(var(--teal) / 0.2)",
             }}
           >
             Email Me

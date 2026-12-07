@@ -19,6 +19,7 @@
     --surface: 0 0% 100% / 0.04;
     --surface-line: 0 0% 100% / 0.1;
     --grid-line: 170 100% 45% / 0.04;
+    color-scheme: dark;
 
     --background: var(--bg);
     --foreground: var(--white);
@@ -109,6 +110,31 @@ body::before {
   z-index: 0;
   opacity: 0.4;
 }
+
+@layer base {
+  .light {
+    color-scheme: light;
+    --bg: 168 40% 97%;
+    --bg2: 168 36% 93%;
+    --bg3: 168 28% 88%;
+    --teal: 171 85% 29%;
+    --teal-dim: 171 85% 23%;
+    --gold: 38 90% 38%;
+    --white: 213 50% 11%;
+    --grey: 213 16% 34%;
+    --surface: 0 0% 100% / 0.9;
+    --surface-line: 213 40% 20% / 0.12;
+    --grid-line: 171 85% 29% / 0.08;
+    --border-teal: 171 85% 29% / 0.22;
+    --destructive-foreground: 0 0% 100%;
+  }
+  .light body::before { opacity: 0.08; }
+}
+
+/* Logo swap between themes */
+.logo-light { display: none; }
+.light .logo-light { display: inline-block; }
+.light .logo-dark { display: none; }
 
 /* Scroll reveal animations */
 .reveal {

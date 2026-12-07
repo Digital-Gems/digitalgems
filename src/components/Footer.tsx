@@ -1,4 +1,4 @@
-import LOGO_SRC from "@/assets/logo";
+import Logo from "@/components/Logo";
 
 const Footer = () => {
   return (
@@ -11,7 +11,7 @@ const Footer = () => {
       <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr_1fr] gap-6 md:gap-[60px] mb-6 md:mb-12">
         <div className="col-span-2 sm:col-span-1">
           <a href="/">
-            <img src={LOGO_SRC} alt="Digital Gems" className="h-[55px] md:h-[90px]" style={{ mixBlendMode: "screen", filter: "brightness(1.1)" }} />
+            <Logo className="h-[55px] md:h-[90px]" />
           </a>
           <p className="text-[0.75rem] md:text-[0.875rem] text-dg-grey mt-2.5 max-w-[240px] leading-[1.65]">
             I help businesses integrate AI to save time, reduce costs, and let their teams focus on what matters most.

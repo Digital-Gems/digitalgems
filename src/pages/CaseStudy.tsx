@@ -30,9 +30,9 @@ const rollout = [
 ];
 
 const cardStyle = {
-  background: "rgba(255,255,255,0.04)",
-  border: "1px solid rgba(255,255,255,0.1)",
-  borderTop: "3px solid hsl(170 100% 45% / 0.6)",
+  background: "hsl(var(--surface))",
+  border: "1px solid hsl(var(--surface-line))",
+  borderTop: "3px solid hsl(var(--teal) / 0.6)",
 };
 
 const headingStyle = { borderLeft: "3px solid hsl(var(--teal) / 0.4)" };
@@ -62,7 +62,7 @@ const CaseStudy = () => {
           className="absolute inset-0"
           style={{
             backgroundImage:
-              "linear-gradient(rgba(0,229,200,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(0,229,200,0.04) 1px, transparent 1px)",
+              "linear-gradient(hsl(var(--grid-line)) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--grid-line)) 1px, transparent 1px)",
             backgroundSize: "60px 60px",
             maskImage: "radial-gradient(ellipse 80% 60% at 50% 40%, black 20%, transparent 70%)",
           }}
@@ -102,7 +102,7 @@ const CaseStudy = () => {
             <div
               key={s.num}
               className="rounded-xl p-4 md:p-5"
-              style={{ background: "rgba(255,255,255,0.04)", border: "1px solid hsl(170 100% 45% / 0.12)" }}
+              style={{ background: "hsl(var(--surface))", border: "1px solid hsl(var(--teal) / 0.12)" }}
             >
               <div className="font-head font-extrabold text-dg-teal text-[1.1rem] md:text-[1.4rem]">{s.num}</div>
               <div className="text-dg-grey text-[0.72rem] md:text-[0.85rem] mt-1 leading-[1.5]">{s.label}</div>
@@ -131,7 +131,7 @@ const CaseStudy = () => {
                   <span key={s} className="flex items-center gap-2 md:gap-3">
                     <span
                       className="text-dg-white text-[0.78rem] md:text-[0.85rem] font-semibold rounded-full px-4 py-2"
-                      style={{ background: "hsl(170 100% 45% / 0.08)", border: "1px solid hsl(170 100% 45% / 0.3)" }}
+                      style={{ background: "hsl(var(--teal) / 0.08)", border: "1px solid hsl(var(--teal) / 0.3)" }}
                     >
                       {s}
                     </span>
